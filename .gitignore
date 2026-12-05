@@ -1,4 +1,4 @@
 #vscode file may be different for others
-vscode/
+.vscode/
 #recompile the game on your own
-game.exe
+*.exe
