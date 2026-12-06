@@ -15,6 +15,7 @@ class Enemy{
         Vector2 GetCenter() const;
         float GetSize() const;
 
+        virtual void Update();
     private:
         float speed;
         Vector2 position;

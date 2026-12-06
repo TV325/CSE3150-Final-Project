@@ -15,6 +15,10 @@ Enemy::~Enemy(){
     UnloadTexture(image);
 }
 
+void Enemy::Update() {
+
+}
+
 void Enemy::Draw() const{
     DrawCircleV(center, size, BLACK);
     DrawTextureV(image, position, WHITE);
