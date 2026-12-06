@@ -28,8 +28,8 @@ void Player:: Update(){
     if (IsKeyDown(KEY_S)) position.y += speed * dt;
     if (IsKeyDown(KEY_A)) position.x -= speed * dt;
     if (IsKeyDown(KEY_D)) position.x += speed * dt;
-    if (IsKeyDown(KEY_LEFT_CONTROL)) speed = 200;
-    else if (IsKeyDown(KEY_LEFT_SHIFT)) speed = 75;
+    if (IsKeyDown(KEY_LEFT_SHIFT)) speed = 200;
+    else if (IsKeyDown(KEY_LEFT_CONTROL)) speed = 75;
     else speed = 100;
 
     center.x = position.x + image.width / 2.0f;
@@ -42,6 +42,11 @@ Vector2 Player::GetCenter() const{
 
 float Player::GetSize() const{
     return size;
+}
+
+Vector2  Player::GetPosition() const
+{
+    return position;
 }
 
 void Player::Reset(){

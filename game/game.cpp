@@ -15,12 +15,12 @@ int main(){
     Player player;
     
     //temporary
-    Enemy enemy;
+    Enemy enemy(player);
 
     while(!WindowShouldClose()){
         if (state == PLAYING){
             player.Update();
-            //enemy.Update();
+            enemy.Update();
 
             if (CheckCollisionCircles(player.GetCenter(), player.GetSize(), enemy.GetCenter(), enemy.GetSize())){
                 state = GAME_OVER;

@@ -1,12 +1,12 @@
 #include "enemy.h"
+#include "raymath.h"
 
-Enemy::Enemy(){
+Enemy::Enemy(Player &p) : target(p){
     //placeholder image, this will change when we add more enemies
     image = LoadTexture("graphics/enemy_easy.png");
     Reset();
     speed = 125.0f;
     size = 50.0f;
-
     center.x = position.x + image.width / 2.0f;
     center.y = position.y + image.height / 2.0f;
 }
@@ -16,7 +16,16 @@ Enemy::~Enemy(){
 }
 
 void Enemy::Update() {
-
+    float dt = GetFrameTime();
+    Vector2 relative_to_plr = Vector2Subtract(target.GetPosition(), position);
+    float dist = Vector2Length(relative_to_plr);
+    if(dist > 1.0f)
+    {
+        Vector2 direction = Vector2Normalize(relative_to_plr);
+        position = Vector2Add(position, Vector2Scale(direction, speed * dt));
+    }
+    center.x = position.x + image.width / 2.0f;
+    center.y = position.y + image.height / 2.0f;
 }
 
 void Enemy::Draw() const{

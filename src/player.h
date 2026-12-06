@@ -20,6 +20,8 @@ class Player{
         Vector2 GetCenter() const;
         float GetSize() const;
 
+        //for enemy tracking;
+        Vector2 GetPosition() const;
 
     private:
         Texture2D image;
