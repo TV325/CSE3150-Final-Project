@@ -20,12 +20,23 @@ class Player{
         Vector2 GetCenter() const;
         float GetSize() const;
 
+        //for enemy tracking;
+        Vector2 GetPosition() const;
+
+        int GetHP() const;
+        void SetHP(int damage);
+
+        int GetFrameCount() const;
+
+        void SetFrameCount(int new_count);
 
     private:
-        Texture2D image;
+        Texture2D image_neutral;
+        Texture2D image_iframe;
         Vector2 position;
         float speed;
-
+        int hp = 5;
+        int frame_count = 100;
         //collision detection variables
         Vector2 center;
         float size;

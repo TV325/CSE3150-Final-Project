@@ -1,8 +1,8 @@
 #include "raylib.h"
-
+#include "player.h"
 class Enemy{
     public:
-        Enemy();
+        Enemy(Player &p);
         ~Enemy();
 
         //virtual void Update();
@@ -15,6 +15,17 @@ class Enemy{
         Vector2 GetCenter() const;
         float GetSize() const;
 
+        
+        void SetPosition(float x_coord, float y_coord);
+
+        void SetCenter(float x_coord, float y_coord);
+
+        //enemy movement with player tracking
+        virtual void Update();
+
+        //returns the amount of damage an enemy does
+        int GetDamage() const;
+        
     private:
         float speed;
         Vector2 position;
@@ -23,6 +34,9 @@ class Enemy{
         //collision detection variables
         Vector2 center;
         float size;
-
+        
+        //player tracking var
+        Player &target;
+        int damage = 1;
 
 };
