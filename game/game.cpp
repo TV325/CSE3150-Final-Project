@@ -23,15 +23,15 @@ int main(){
             player.Update();
             enemy.Update();
 
-            if (CheckCollisionCircles(player.GetCenter(), player.GetSize(), enemy.GetCenter(), enemy.GetSize()) && frame_count >= 100){
+            if (CheckCollisionCircles(player.GetCenter(), player.GetSize(), enemy.GetCenter(), enemy.GetSize()) && player.GetFrameCount() >= 100){
                 player.SetHP(enemy.GetDamage());
-                frame_count = 0;
+                player.SetFrameCount(0);
             }
             if(player.GetHP() <= 0)
             {
                 state = GAME_OVER;
             }
-            frame_count++;
+            player.SetFrameCount(player.GetFrameCount() + 1);
         }
         else if (state == GAME_OVER){
             DrawText("GAME OVER", 430, 50, 70, BLACK);

@@ -26,11 +26,16 @@ class Player{
         int GetHP() const;
         void SetHP(int damage);
 
+        int GetFrameCount() const;
+
+        void SetFrameCount(int new_count);
+
     private:
         Texture2D image;
         Vector2 position;
         float speed;
         int hp = 5;
+        int frame_count = 0;
         //collision detection variables
         Vector2 center;
         float size;

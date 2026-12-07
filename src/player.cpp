@@ -61,3 +61,13 @@ void Player::SetHP(int damage)
 {
     hp -= damage;
 }
+
+int  Player::GetFrameCount() const
+{
+    return frame_count;
+}
+
+void Player::SetFrameCount(int new_count)
+{
+    frame_count = new_count;
+}
