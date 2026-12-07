@@ -6,12 +6,13 @@
 using namespace std;
 class Game{
 public:
-    Game();
+    Game(Player &player);
     ~Game();
-    void SetRound();
+    void SetRound(int new_round);
     int GetRound() const;
     vector<Enemy*> GetEnemies() const;
-    void SetEnemies();
+    void SetEnemies(Enemy *enemyType);
+    void ClearEnemies();
 
 private:
     Player &p;
