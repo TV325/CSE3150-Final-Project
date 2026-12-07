@@ -32,3 +32,16 @@ void Game::ClearEnemies()
 {
     enemies.clear();
 }
+
+void Game::Draw_Enemies()
+{
+    for(auto enemy: enemies)
+    {
+        enemy->Draw();
+    }
+}
+
+int Game::GetEnemyLen() const
+{
+    return enemies.size();
+}

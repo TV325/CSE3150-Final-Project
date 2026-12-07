@@ -13,6 +13,8 @@ public:
     vector<Enemy*> GetEnemies() const;
     void SetEnemies(Enemy *enemyType);
     void ClearEnemies();
+    void Draw_Enemies();
+    int GetEnemyLen() const;
 
 private:
     Player &p;
