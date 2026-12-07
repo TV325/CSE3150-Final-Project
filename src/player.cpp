@@ -6,7 +6,6 @@ Player::Player(){
     Reset();
     speed = 100.0f;
     size = 50.0f;
-
     center.x = position.x + image.width / 2.0f;
     center.y = position.y + image.height / 2.0f;
 
@@ -51,4 +50,14 @@ Vector2  Player::GetPosition() const
 
 void Player::Reset(){
     position.x = position.y = 100;
+    hp = 5;
+}
+
+int Player::GetHP() const
+{
+    return hp;
+}
+void Player::SetHP(int damage)
+{
+    hp -= damage;
 }

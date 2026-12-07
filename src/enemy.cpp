@@ -45,3 +45,7 @@ void Enemy::Reset(){
     position.x = position.y = 500;
 }
 
+int Enemy::GetDamage() const
+{
+    return damage;
+}

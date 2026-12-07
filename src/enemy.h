@@ -15,13 +15,16 @@ class Enemy{
         Vector2 GetCenter() const;
         float GetSize() const;
 
-        //for enemy player tracking
+        
         void SetPosition(float x_coord, float y_coord);
 
         void SetCenter(float x_coord, float y_coord);
 
+        //enemy movement with player tracking
         virtual void Update();
 
+        //returns the amount of damage an enemy does
+        int GetDamage() const;
         
     private:
         float speed;
@@ -34,5 +37,6 @@ class Enemy{
         
         //player tracking var
         Player &target;
+        int damage = 1;
 
 };

@@ -23,11 +23,14 @@ class Player{
         //for enemy tracking;
         Vector2 GetPosition() const;
 
+        int GetHP() const;
+        void SetHP(int damage);
+
     private:
         Texture2D image;
         Vector2 position;
         float speed;
-
+        int hp = 5;
         //collision detection variables
         Vector2 center;
         float size;
