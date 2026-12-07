@@ -6,7 +6,7 @@ using namespace std;
 class Player{
     public:
 
-        Player();
+        Player(float spawn_x, float spawn_y);
         ~Player();
 
         //movement for the player
@@ -38,6 +38,8 @@ class Player{
         float speed;
         int hp = 4;
         int frame_count = 100;
+        float spawn_x;
+        float spawn_y;
         //collision detection variables
         Vector2 center;
         float size;

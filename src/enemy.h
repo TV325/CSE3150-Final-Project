@@ -3,6 +3,7 @@
 class Enemy{
     public:
         Enemy(Player &p);
+        Enemy(Player &p, float x_coord, float y_coord);
         ~Enemy();
 
         //virtual void Update();

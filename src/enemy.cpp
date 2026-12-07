@@ -11,6 +11,19 @@ Enemy::Enemy(Player &p) : target(p){
     center.y = position.y + image.height / 2.0f;
 }
 
+Enemy::Enemy(Player &p, float x_coord, float y_coord) : target(p){
+    //placeholder image, this will change when we add more enemies
+    image = LoadTexture("graphics/enemy_easy.png");
+    Reset();
+    speed = 125.0f;
+    size = 50.0f;
+    position.x = x_coord;
+    position.y = y_coord;
+
+    center.x = position.x + image.width / 2.0f;
+    center.y = position.y + image.height / 2.0f;
+}
+
 Enemy::~Enemy(){
     UnloadTexture(image);
 }

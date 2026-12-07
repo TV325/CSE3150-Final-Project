@@ -8,11 +8,13 @@ enum GameState{
 
 int main(){
     GameState state = PLAYING;
+    int window_l = 1280;
+    int window_w = 720;
 
-    InitWindow(1280, 720, "aura game");
+    InitWindow(window_l, window_w, "aura game");
     SetTargetFPS(60);
 
-    Player player;
+    Player player(float(window_l/2), float(window_w/2));
     //temporary
     Enemy enemy(player);
     

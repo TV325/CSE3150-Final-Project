@@ -1,7 +1,7 @@
 #include "player.h"
 
 
-Player::Player(){
+Player::Player(float _spawn_x, float _spawn_y){
     image_neutral = LoadTexture("graphics/player.png");
     image_iframe = LoadTexture("graphics/iframe.png");
     Texture2D bar1 = LoadTexture("graphics/health_bar_1.png");
@@ -14,6 +14,8 @@ Player::Player(){
     healthbars.push_back(bar3);
     healthbars.push_back(bar4);
     healthbars.push_back(bar5);
+    spawn_x = position.x = _spawn_x;
+    spawn_y = position.x = _spawn_y;
     Reset();
     speed = 100.0f;
     size = 50.0f;
@@ -76,7 +78,8 @@ Vector2  Player::GetPosition() const
 }
 
 void Player::Reset(){
-    position.x = position.y = 100;
+    position.x = spawn_x;
+    position.y = spawn_y;
     hp = 4;
     frame_count = 100;
 }
