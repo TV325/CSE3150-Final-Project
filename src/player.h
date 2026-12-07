@@ -1,6 +1,7 @@
 #pragma once
 #include "raylib.h"
 #include <vector>
+#include "gun.h"
 using namespace std;
 
 class Player{
@@ -10,7 +11,7 @@ class Player{
         ~Player();
 
         //movement for the player
-        void Update();
+        void Update(Vector2 aimTarget, std::vector<Bullet>& bullets);
         //drawing the player and health on the screen
         void Draw() const;
         //when restarting the game
@@ -43,4 +44,6 @@ class Player{
         //collision detection variables
         Vector2 center;
         float size;
+
+        Gun gun;
 };

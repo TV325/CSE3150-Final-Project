@@ -26,6 +26,11 @@ class Enemy{
 
         //returns the amount of damage an enemy does
         int GetDamage() const;
+
+        int GetHP() const;
+        void SetHP(int damage);
+
+        bool IsAlive() const;
         
     private:
         float speed;
@@ -37,7 +42,9 @@ class Enemy{
         float size;
         
         //player tracking var
-        Player &target;
+        Player *target;
         int damage = 1;
+        int hp = 3;
+
 
 };
