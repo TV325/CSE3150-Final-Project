@@ -54,10 +54,10 @@ void Player::Draw() const{
 void Player:: Update(Vector2 aimTarget, std::vector<Bullet>& bullets){
      float dt = GetFrameTime();
 
-    if (IsKeyDown(KEY_W)) position.y -= speed * dt;
-    if (IsKeyDown(KEY_S)) position.y += speed * dt;
-    if (IsKeyDown(KEY_A)) position.x -= speed * dt;
-    if (IsKeyDown(KEY_D)) position.x += speed * dt;
+    if (IsKeyDown(KEY_W) && center.y > size) position.y -= speed * dt;
+    if (IsKeyDown(KEY_S) && center.y < GetScreenHeight()-size) position.y += speed * dt;
+    if (IsKeyDown(KEY_A) && center.x > size) position.x -= speed * dt;
+    if (IsKeyDown(KEY_D) && center.x < GetScreenWidth()-size) position.x += speed * dt;
     if (IsKeyDown(KEY_LEFT_SHIFT)) speed = 200;
     else if (IsKeyDown(KEY_LEFT_CONTROL)) speed = 75;
     else speed = 100;
