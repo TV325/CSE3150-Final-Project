@@ -2,22 +2,30 @@
 
 
 Player::Player(){
-    image = LoadTexture("graphics/player.png");
+    image_neutral = LoadTexture("graphics/player.png");
+    image_iframe = LoadTexture("graphics/iframe.png");
     Reset();
     speed = 100.0f;
     size = 50.0f;
-    center.x = position.x + image.width / 2.0f;
-    center.y = position.y + image.height / 2.0f;
+    center.x = position.x + image_neutral.width / 2.0f;
+    center.y = position.y + image_neutral.height / 2.0f;
 
 }
 
 Player::~Player(){
-    UnloadTexture(image);
+    UnloadTexture(image_neutral);
+    UnloadTexture(image_iframe);
 }
 
 void Player::Draw() const{
     DrawCircleV(center, size, BLACK);
-    DrawTextureV(image, position, WHITE);
+    if(frame_count >= 100){
+        DrawTextureV(image_neutral, position, WHITE);
+    }
+    else{
+        DrawTextureV(image_iframe, position, WHITE);
+    }
+    
 }
 
 void Player:: Update(){
@@ -31,8 +39,8 @@ void Player:: Update(){
     else if (IsKeyDown(KEY_LEFT_CONTROL)) speed = 75;
     else speed = 100;
 
-    center.x = position.x + image.width / 2.0f;
-    center.y = position.y + image.height / 2.0f;
+    center.x = position.x + image_neutral.width / 2.0f;
+    center.y = position.y + image_neutral.height / 2.0f;
 }
 
 Vector2 Player::GetCenter() const{
@@ -51,6 +59,7 @@ Vector2  Player::GetPosition() const
 void Player::Reset(){
     position.x = position.y = 100;
     hp = 5;
+    frame_count = 100;
 }
 
 int Player::GetHP() const
