@@ -1,7 +1,7 @@
 #pragma once
 #include "raylib.h"
-
-
+#include <vector>
+using namespace std;
 
 class Player{
     public:
@@ -11,7 +11,7 @@ class Player{
 
         //movement for the player
         void Update();
-        //drawing the player on the screen
+        //drawing the player and health on the screen
         void Draw() const;
         //when restarting the game
         void Reset();
@@ -33,9 +33,10 @@ class Player{
     private:
         Texture2D image_neutral;
         Texture2D image_iframe;
+        vector<Texture2D> healthbars;
         Vector2 position;
         float speed;
-        int hp = 5;
+        int hp = 4;
         int frame_count = 100;
         //collision detection variables
         Vector2 center;

@@ -4,6 +4,16 @@
 Player::Player(){
     image_neutral = LoadTexture("graphics/player.png");
     image_iframe = LoadTexture("graphics/iframe.png");
+    Texture2D bar1 = LoadTexture("graphics/health_bar_1.png");
+    Texture2D bar2 = LoadTexture("graphics/health_bar_2.png");
+    Texture2D bar3 = LoadTexture("graphics/health_bar_3.png");
+    Texture2D bar4 = LoadTexture("graphics/health_bar_4.png");
+    Texture2D bar5 = LoadTexture("graphics/health_bar_5.png");
+    healthbars.push_back(bar1);
+    healthbars.push_back(bar2);
+    healthbars.push_back(bar3);
+    healthbars.push_back(bar4);
+    healthbars.push_back(bar5);
     Reset();
     speed = 100.0f;
     size = 50.0f;
@@ -15,6 +25,11 @@ Player::Player(){
 Player::~Player(){
     UnloadTexture(image_neutral);
     UnloadTexture(image_iframe);
+    for(auto texture: healthbars)
+    {
+        UnloadTexture(texture);
+    }
+    healthbars.clear();
 }
 
 void Player::Draw() const{
@@ -25,6 +40,10 @@ void Player::Draw() const{
     else{
         DrawTextureV(image_iframe, position, WHITE);
     }
+    Vector2 position = {0.0f, 0.0f};
+    float rotation = 0.0f;
+    float scale = 5.0f;
+    DrawTextureEx(healthbars[hp], position, rotation, scale, WHITE);
     
 }
 
@@ -58,7 +77,7 @@ Vector2  Player::GetPosition() const
 
 void Player::Reset(){
     position.x = position.y = 100;
-    hp = 5;
+    hp = 4;
     frame_count = 100;
 }
 
