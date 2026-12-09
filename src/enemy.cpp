@@ -105,8 +105,8 @@ MediumEnemy::MediumEnemy(Player &p, float x_coord, float y_coord) : Enemy(p, x_c
     position.x = x_coord;
     position.y = y_coord;
     const Texture2D &img = GetImage();
-    center.x = position.x + image.width / 2.0f;
-    center.y = position.y + image.height / 2.0f;
+    center.x = position.x + img.width / 2.0f;
+    center.y = position.y + img.height / 2.0f;
 }
 
 Texture2D MediumEnemy::image{};
@@ -136,8 +136,8 @@ HardEnemy::HardEnemy(Player &p, float x_coord, float y_coord) : Enemy(p, x_coord
     position.x = x_coord;
     position.y = y_coord;
     const Texture2D &img = GetImage();
-    center.x = position.x + image.width / 2.0f;
-    center.y = position.y + image.height / 2.0f;
+    center.x = position.x + img.width / 2.0f;
+    center.y = position.y + img.height / 2.0f;
 }
 
 Texture2D HardEnemy::image{};

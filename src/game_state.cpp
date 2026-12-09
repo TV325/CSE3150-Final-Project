@@ -26,10 +26,16 @@ Game::Game(Player &player) :p(player)
     round = 0;
     max_round = 5;
     EasyEnemy::LoadAssets();
+    MediumEnemy::LoadAssets();
+    HardEnemy::LoadAssets();
+
 }
 Game::~Game()
 {
     EasyEnemy::UnloadAssets();
+    MediumEnemy::UnloadAssets();
+    HardEnemy::UnloadAssets();
+
 }
 void Game::SetRound(int new_round)
 {
@@ -90,11 +96,26 @@ void Game::Update()
         if(GetEnemyLen() == 0)
         {
             round++;
+            int medium_count = 0;
+            int hard_count = 0;
             for(int i = 0; i <= round; i++)
             {
                 //push a new enemy onto the stack
                 Vector2 pos = GetOffscreenPosition(100);
                 SetEnemies(make_unique<EasyEnemy>(p, pos.x, pos.y));
+                if(medium_count == 2)
+                {
+                    SetEnemies(make_unique<MediumEnemy>(p, pos.x, pos.y));
+                    medium_count = 0;
+                }
+                else if(hard_count == 3)
+                {
+                    SetEnemies(make_unique<HardEnemy>(p, pos.x, pos.y));
+                    hard_count = 0;
+                }
+                medium_count++;
+                hard_count++;
+
             }
 
         }
