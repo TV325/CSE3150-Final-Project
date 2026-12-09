@@ -86,7 +86,7 @@ void Game::Update()
         {
             enemy->Update();
         }
-
+        
         if(GetEnemyLen() == 0)
         {
             round++;
@@ -95,8 +95,8 @@ void Game::Update()
                 //push a new enemy onto the stack
                 Vector2 pos = GetOffscreenPosition(100);
                 SetEnemies(make_unique<Enemy>(p, pos.x, pos.y));
-                
             }
+
         }
         else{
             enemies.erase(remove_if(enemies.begin(), enemies.end(),[](const unique_ptr<Enemy> &e) { return !e->IsAlive(); }), enemies.end());
@@ -110,6 +110,19 @@ int  Game::GetCountdown() const
 void Game::DecrementCountdown()
 {
     countdown--;
+}
+
+void Game::HandleCoundown()
+{
+    if(GetEnemyLen() == 0 && round >= 1 && countdown == 0)
+    {
+        countdown = 360;
+        
+    }else if(countdown > 0)
+        {
+            DrawText(TextFormat("Next Round In: %i", GetCountdown()/60), 500, 70, 30, BLACK);
+            DecrementCountdown();
+        }
 }
 
 
