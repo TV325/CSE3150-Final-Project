@@ -25,11 +25,11 @@ Game::Game(Player &player) :p(player)
 {
     round = 0;
     max_round = 5;
-    Enemy::LoadAssets();
+    EasyEnemy::LoadAssets();
 }
 Game::~Game()
 {
-    Enemy::UnloadAssets();
+    EasyEnemy::UnloadAssets();
 }
 void Game::SetRound(int new_round)
 {
@@ -94,7 +94,7 @@ void Game::Update()
             {
                 //push a new enemy onto the stack
                 Vector2 pos = GetOffscreenPosition(100);
-                SetEnemies(make_unique<Enemy>(p, pos.x, pos.y));
+                SetEnemies(make_unique<EasyEnemy>(p, pos.x, pos.y));
             }
 
         }
