@@ -3,7 +3,7 @@
 
 class Bullet{
     public:
-        Bullet(Vector2 _pos, Vector2 _dir, float _speed);
+        Bullet(Vector2 _pos, Vector2 _dir, float _speed, float _size = 3.0f, int _damage = 1);
         ~Bullet();
 
         void Update();
@@ -13,6 +13,7 @@ class Bullet{
         float GetSize() const;
         int GetDamage() const;
         void SetLife(float _life);
+        void SetSize(float newSize);
         
         bool IsAlive() const;
 
@@ -37,6 +38,10 @@ class Gun{
 
         void SetFireRate(float _fireRate);
         float GetFireRate() const;
+        void UpgradeBulletSize(float amount);
+        void UpgradeBulletVelocity(float amount);
+        void UpgradeBulletDamage(int amount);
+        void ResetUpgrades();
 
         Bullet Fire();
 
@@ -51,6 +56,10 @@ class Gun{
         float length;
         float thickness;
         float fireRate;            
+        float defaultFireRate;
         float timer = 0.0f;
+        float bulletSize = 3.0f;
+        float bulletVelocity = 700.0f;
+        int bulletDamage = 1;
 
 };

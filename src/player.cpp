@@ -1,7 +1,8 @@
 #include "player.h"
+#include <algorithm>
 
 
-Player::Player(float _spawn_x, float _spawn_y): gun(50.0f, 34.0f, 8.0f, 0.12f){
+Player::Player(float _spawn_x, float _spawn_y): gun(50.0f, 34.0f, 20.0f, 0.5f){
     image_neutral = LoadTexture("graphics/player.png");
     image_iframe = LoadTexture("graphics/iframe.png");
     Texture2D bar1 = LoadTexture("graphics/health_bar_1.png");
@@ -17,10 +18,12 @@ Player::Player(float _spawn_x, float _spawn_y): gun(50.0f, 34.0f, 8.0f, 0.12f){
     spawn_x = position.x = _spawn_x;
     spawn_y = position.y = _spawn_y;
     Reset();
-    speed = 100.0f;
+    speed = baseSpeed;
     size = 50.0f;
     center.x = position.x + image_neutral.width / 2.0f;
     center.y = position.y + image_neutral.height / 2.0f;
+
+    score = 0;
 
 }
 
@@ -51,23 +54,23 @@ void Player::Draw() const{
     
 }
 
-void Player:: Update(Vector2 aimTarget, std::vector<Bullet>& bullets){
+void Player:: Update(Vector2 aimTarget, std::vector<Bullet>& bullets, bool allowShooting){
      float dt = GetFrameTime();
 
     if (IsKeyDown(KEY_W) && center.y > size) position.y -= speed * dt;
     if (IsKeyDown(KEY_S) && center.y < GetScreenHeight()-size) position.y += speed * dt;
     if (IsKeyDown(KEY_A) && center.x > size) position.x -= speed * dt;
     if (IsKeyDown(KEY_D) && center.x < GetScreenWidth()-size) position.x += speed * dt;
-    if (IsKeyDown(KEY_LEFT_SHIFT)) speed = 200;
-    else if (IsKeyDown(KEY_LEFT_CONTROL)) speed = 75;
-    else speed = 100;
+    if (IsKeyDown(KEY_LEFT_SHIFT)) speed = baseSpeed * 2.0f;
+    else if (IsKeyDown(KEY_LEFT_CONTROL)) speed = baseSpeed * 0.75f;
+    else speed = baseSpeed;
 
     center.x = position.x + image_neutral.width / 2.0f;
     center.y = position.y + image_neutral.height / 2.0f;
 
     gun.Update(center, aimTarget);
 
-    if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && gun.CanFire())
+    if (allowShooting && IsMouseButtonDown(MOUSE_BUTTON_LEFT) && gun.CanFire())
         bullets.push_back(gun.Fire());
 }
 
@@ -89,6 +92,14 @@ void Player::Reset(){
     position.y = spawn_y;
     hp = 4;
     frame_count = 100;
+    score = 0;
+    baseSpeed = 100.0f;
+    fireRateUpgrades = 0;
+    bulletSizeUpgrades = 0;
+    bulletVelocityUpgrades = 0;
+    bulletDamageUpgrades = 0;
+    movementSpeedUpgrades = 0;
+    gun.ResetUpgrades();
 }
 
 int Player::GetHP() const
@@ -98,6 +109,7 @@ int Player::GetHP() const
 void Player::SetHP(int damage)
 {
     hp -= damage;
+    if (hp < 0) hp = 0;
 }
 
 int  Player::GetFrameCount() const
@@ -108,4 +120,54 @@ int  Player::GetFrameCount() const
 void Player::SetFrameCount(int new_count)
 {
     frame_count = new_count;
+}
+
+int Player::GetScore() const
+{
+    return score;
+}
+
+void Player::SetScore(int _score){
+    score = _score;
+}
+
+bool Player::UpgradeFireRate() {
+    if (fireRateUpgrades >= MAX_FIRE_RATE_UPGRADES) return false;
+    gun.SetFireRate(std::max(0.04f, gun.GetFireRate() - 0.02f));
+    ++fireRateUpgrades;
+    return true;
+}
+
+bool Player::UpgradeBulletSize() {
+    if (bulletSizeUpgrades >= MAX_BULLET_SIZE_UPGRADES) return false;
+    gun.UpgradeBulletSize(1.0f);
+    ++bulletSizeUpgrades;
+    return true;
+}
+
+bool Player::UpgradeBulletVelocity() {
+    if (bulletVelocityUpgrades >= MAX_BULLET_VELOCITY_UPGRADES) return false;
+    gun.UpgradeBulletVelocity(100.0f);
+    ++bulletVelocityUpgrades;
+    return true;
+}
+
+bool Player::UpgradeBulletDamage() {
+    if (bulletDamageUpgrades >= MAX_BULLET_DAMAGE_UPGRADES) return false;
+    gun.UpgradeBulletDamage(1);
+    ++bulletDamageUpgrades;
+    return true;
+}
+
+bool Player::UpgradeMovementSpeed() {
+    if (movementSpeedUpgrades >= MAX_MOVEMENT_SPEED_UPGRADES) return false;
+    baseSpeed += 20.0f;
+    ++movementSpeedUpgrades;
+    return true;
+}
+
+bool Player::RestoreHP() {
+    if (hp >= 4) return false;
+    ++hp;
+    return true;
 }

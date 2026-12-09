@@ -24,7 +24,7 @@ Vector2 GetOffscreenPosition(int margin)
 Game::Game(Player &player) :p(player)
 {
     round = 0;
-    max_round = 5;
+    max_round = 10;
     EasyEnemy::LoadAssets();
     MediumEnemy::LoadAssets();
     HardEnemy::LoadAssets();
@@ -133,15 +133,16 @@ void Game::DecrementCountdown()
     countdown--;
 }
 
-void Game::HandleCoundown()
+void Game::HandleCoundown(bool paused)
 {
+    if (paused) return;
     if(GetEnemyLen() == 0 && round >= 1 && countdown == 0 && round < max_round)
     {
         countdown = 360; //countdown is 360 since the application is in 60 frames per second
         
     }else if(countdown > 0 && round < max_round)
         {
-            DrawText(TextFormat("Next Round In: %i", GetCountdown()/60), 500, 70, 30, BLACK);
+            DrawText(TextFormat("Next Round In: %i", GetCountdown()/60), 500, 70, 30, RAYWHITE);
             DecrementCountdown();
         }
 }
