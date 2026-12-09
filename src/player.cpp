@@ -49,6 +49,7 @@ void Player::Draw() const{
     float rotation = 0.0f;
     float scale = 5.0f;
     DrawTextureEx(healthbars[hp], position, rotation, scale, WHITE);
+    DrawText(TextFormat("Score: %i", GetScore()), 15, 110, 28, GOLD);
 
     gun.Draw();
     

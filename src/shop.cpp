@@ -64,7 +64,6 @@ bool Shop::Purchase(size_t standIndex) {
 void Shop::Draw() const {
     DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Color{16, 20, 34, 235});
     DrawText("ROUND SHOP", 510, 28, 42, RAYWHITE);
-    DrawText(TextFormat("Score: %i", player.GetScore()), 30, 35, 28, GOLD);
     DrawText("Stand on a wares sign and press E to buy or leave", 360, 85, 24, LIGHTGRAY);
 
     if (shopkeeper.id != 0) {
