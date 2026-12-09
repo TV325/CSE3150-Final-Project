@@ -2,7 +2,7 @@
 #include <algorithm>
 
 
-Player::Player(float _spawn_x, float _spawn_y): gun(50.0f, 34.0f, 20.0f, 0.5f){
+Player::Player(float _spawn_x, float _spawn_y): gun(50.0f, 34.0f, 20.0f, 0.1f){
     image_neutral = LoadTexture("graphics/player.png");
     image_iframe = LoadTexture("graphics/iframe.png");
     Texture2D bar1 = LoadTexture("graphics/health_bar_1.png");
@@ -94,7 +94,7 @@ void Player::Reset(){
     hp = 4;
     frame_count = 100;
     score = 0;
-    baseSpeed = 100.0f;
+    baseSpeed = 150.0f;
     fireRateUpgrades = 0;
     bulletSizeUpgrades = 0;
     bulletVelocityUpgrades = 0;

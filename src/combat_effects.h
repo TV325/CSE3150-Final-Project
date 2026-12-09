@@ -11,6 +11,7 @@ public:
     void OnPlayerAttacked(Vector2 point);
     void Update(float deltaTime);
     void Draw() const;
+    void Clear();
 
 private:
     struct Particle {
