@@ -29,8 +29,12 @@ class Enemy{
 
         int GetHP() const;
         void SetHP(int damage);
+        bool IsHitFlashing() const;
 
         bool IsAlive() const;
+
+        int GetScore() const;
+        void SetScore(int _score);
         
         
     protected:
@@ -46,6 +50,8 @@ class Enemy{
         Player *target;
         int damage;
         int hp;
+        float hitFlashTime = 0.0f;
+        int score;
 };
 class EasyEnemy: public Enemy{
     public:

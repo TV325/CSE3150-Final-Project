@@ -1,5 +1,6 @@
 #include "enemy.h"
 #include "raymath.h"
+#include <algorithm>
 
 
 Enemy::Enemy(Player &p, float x_coord, float y_coord) : target(&p){
@@ -17,6 +18,7 @@ Enemy::~Enemy(){
 
 void Enemy::Update() {
     float dt = GetFrameTime();
+    hitFlashTime = std::max(0.0f, hitFlashTime - dt);
     Vector2 relative_to_plr = Vector2Subtract(target->GetPosition(), position);
     float dist = Vector2Length(relative_to_plr);
     if(dist > 1.0f)
@@ -31,7 +33,7 @@ void Enemy::Update() {
 
 void Enemy::Draw() const{
     DrawCircleV(center, size, BLACK);
-    DrawTextureV(GetImage(), position, WHITE);
+    DrawTextureV(GetImage(), position, IsHitFlashing() ? Color{255, 132, 112, 255} : WHITE);
 }
 
 Vector2 Enemy::GetCenter() const{
@@ -59,11 +61,26 @@ int Enemy::GetHP() const
 void Enemy::SetHP(int damage)
 {
     hp -= damage;
+    hitFlashTime = 0.14f;
+}
+
+bool Enemy::IsHitFlashing() const
+{
+    return hitFlashTime > 0.0f;
 }
 
 bool Enemy::IsAlive() const{
     return hp > 0;
 }
+
+int Enemy::GetScore() const{
+    return score;
+}
+
+void Enemy::SetScore(int _score){
+    score = _score;
+}
+
 
 EasyEnemy::EasyEnemy(Player &p, float x_coord, float y_coord) : Enemy(p, x_coord, y_coord)
 {
@@ -77,6 +94,7 @@ EasyEnemy::EasyEnemy(Player &p, float x_coord, float y_coord) : Enemy(p, x_coord
     const Texture2D &img = GetImage();
     center.x = position.x + image.width / 2.0f;
     center.y = position.y + image.height / 2.0f;
+    score = 5;
 }
 
 Texture2D EasyEnemy::image{};
@@ -107,6 +125,7 @@ MediumEnemy::MediumEnemy(Player &p, float x_coord, float y_coord) : Enemy(p, x_c
     const Texture2D &img = GetImage();
     center.x = position.x + img.width / 2.0f;
     center.y = position.y + img.height / 2.0f;
+    score = 10;
 }
 
 Texture2D MediumEnemy::image{};
@@ -138,6 +157,7 @@ HardEnemy::HardEnemy(Player &p, float x_coord, float y_coord) : Enemy(p, x_coord
     const Texture2D &img = GetImage();
     center.x = position.x + img.width / 2.0f;
     center.y = position.y + img.height / 2.0f;
+    score = 20;
 }
 
 Texture2D HardEnemy::image{};

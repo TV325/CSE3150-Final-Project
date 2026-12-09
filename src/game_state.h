@@ -21,7 +21,7 @@ public:
     void Reset();
     int GetCountdown() const;
     void DecrementCountdown();
-    void HandleCoundown();
+    void HandleCoundown(bool paused = false);
 
 private:
     Player &p;
