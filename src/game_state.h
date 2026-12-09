@@ -2,21 +2,33 @@
 #include "player.h"
 #include "enemy.h"
 #include <vector>
+#include <memory>
 
 using namespace std;
 class Game{
 public:
-    Game();
+    Game(Player &player);
     ~Game();
-    void SetRound();
+    void SetRound(int new_round);
     int GetRound() const;
-    vector<Enemy*> GetEnemies() const;
-    void SetEnemies();
+    int GetMaxRound() const;
+    vector<unique_ptr<Enemy>>& GetEnemies();
+    void SetEnemies(unique_ptr<Enemy> enemyType); 
+    void ClearEnemies();
+    void Draw();
+    int GetEnemyLen() const;
+    void Update();
+    void Reset();
+    int GetCountdown() const;
+    void DecrementCountdown();
+    void HandleCoundown(bool paused = false);
 
 private:
     Player &p;
-    vector<Enemy*> enemies;
+    vector<unique_ptr<Enemy>> enemies;
     int round;
+    int max_round;
+    int countdown = 0;
 
 
 };

@@ -2,12 +2,13 @@
 #include "player.h"
 class Enemy{
     public:
-        Enemy(Player &p);
-        ~Enemy();
+        //used in the main game loop to load a singular asset all the enemies will use to prevent stuttering during round transitions
+        Enemy(Player &p, float x_coord, float y_coord);
+        virtual ~Enemy();
 
         //virtual void Update();
         //drawing the enemy on the screen
-        virtual void Draw() const;
+        void Draw() const;
         //when restarting the game
         void Reset();
 
@@ -25,18 +26,72 @@ class Enemy{
 
         //returns the amount of damage an enemy does
         int GetDamage() const;
+
+        int GetHP() const;
+        void SetHP(int damage);
+        bool IsHitFlashing() const;
+
+        bool IsAlive() const;
+
+        int GetScore() const;
+        void SetScore(int _score);
         
-    private:
+        
+    protected:
+        virtual const Texture2D& GetImage() const = 0;
         float speed;
         Vector2 position;
-        Texture2D image;
 
         //collision detection variables
         Vector2 center;
         float size;
         
         //player tracking var
-        Player &target;
-        int damage = 1;
+        Player *target;
+        int damage;
+        int hp;
+        float hitFlashTime = 0.0f;
+        int score;
+};
+class EasyEnemy: public Enemy{
+    public:
+        static void LoadAssets();
+        static void UnloadAssets();
+        EasyEnemy(Player &p, float x_coord, float y_coord);
 
+    protected:
+        virtual const Texture2D& GetImage() const override;
+
+
+    private:
+        static Texture2D image;
+};
+
+
+class MediumEnemy: public Enemy{
+    public:
+        static void LoadAssets();
+        static void UnloadAssets();
+        MediumEnemy(Player &p, float x_coord, float y_coord);
+
+    protected:
+        virtual const Texture2D& GetImage() const override;
+
+
+    private:
+        static Texture2D image;
+};
+
+class HardEnemy: public Enemy{
+    public:
+        static void LoadAssets();
+        static void UnloadAssets();
+        HardEnemy(Player &p, float x_coord, float y_coord);
+
+    protected:
+        virtual const Texture2D& GetImage() const override;
+
+
+    private:
+        static Texture2D image;
 };
