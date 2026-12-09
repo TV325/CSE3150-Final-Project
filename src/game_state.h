@@ -19,12 +19,15 @@ public:
     int GetEnemyLen() const;
     void Update();
     void Reset();
+    int GetCountdown() const;
+    void DecrementCountdown();
 
 private:
     Player &p;
     vector<unique_ptr<Enemy>> enemies;
     int round;
     int max_round;
+    int countdown = 0;
 
 
 };

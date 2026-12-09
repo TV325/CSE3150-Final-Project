@@ -77,9 +77,16 @@ int main(){
             }
         }
         BeginDrawing();
-        ClearBackground(RAYWHITE);       
+        ClearBackground(RAYWHITE);   
+        _g.Draw();    
         player.Draw();
-        _g.Draw();
+        DrawText(TextFormat("Round: %i", _g.GetRound()), 15, 65, 30, BLACK);
+        
+        if(_g.GetEnemyLen() == 0 && _g.GetRound() > 0)
+        {
+            DrawText(TextFormat("New Round In: %i", _g.GetCountdown()), 500, 70, 30, BLACK);
+            _g.DecrementCountdown();
+        }
         for (const Bullet& b : bullets) b.Draw();       
         EndDrawing();
     }

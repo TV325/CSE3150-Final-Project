@@ -63,11 +63,13 @@ void Game::ClearEnemies()
 
 void Game::Draw()
 {
-    for(auto &enemy: enemies)
+    if(countdown == 0)
     {
+        for(auto &enemy: enemies)
+        {
         enemy->Draw();
+        }
     }
-    DrawText(TextFormat("Round: %i", round), 15, 65, 30, BLACK);
     
 }
 
@@ -78,29 +80,42 @@ int Game::GetEnemyLen() const
 
 void Game::Update()
 {
-    for(auto &enemy: enemies)
+    if(countdown == 0)
     {
-        enemy->Update();
-    }
-
-    if(GetEnemyLen() == 0)
-    {
-        round++;
-        for(int i = 0; i <= round; i++)
+        for(auto &enemy: enemies)
         {
-            //push a new enemy onto the stack
-            Vector2 pos = GetOffscreenPosition(100);
-            SetEnemies(make_unique<Enemy>(p, pos.x, pos.y));
+            enemy->Update();
+        }
+
+        if(GetEnemyLen() == 0)
+        {
+            round++;
+            for(int i = 0; i <= round; i++)
+            {
+                //push a new enemy onto the stack
+                Vector2 pos = GetOffscreenPosition(100);
+                SetEnemies(make_unique<Enemy>(p, pos.x, pos.y));
+                
+            }
+        }
+        else{
+            enemies.erase(remove_if(enemies.begin(), enemies.end(),[](const unique_ptr<Enemy> &e) { return !e->IsAlive(); }), enemies.end());
         }
     }
-    else{
-        enemies.erase(remove_if(enemies.begin(), enemies.end(),[](const unique_ptr<Enemy> &e) { return !e->IsAlive(); }), enemies.end());
-    }
 }
+int  Game::GetCountdown() const
+{
+    return countdown;
+}
+void Game::DecrementCountdown()
+{
+    countdown--;
+}
+
 
 void Game::Reset()
 {
     round = 0;
-    
+    countdown = 0;
     ClearEnemies();
 }
