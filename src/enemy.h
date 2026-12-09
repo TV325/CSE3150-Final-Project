@@ -2,7 +2,9 @@
 #include "player.h"
 class Enemy{
     public:
-        Enemy(Player &p);
+        //used in the main game loop to load a singular asset all the enemies will use to prevent stuttering during round transitions
+        static void LoadAssets();
+        static void UnloadAssets();
         Enemy(Player &p, float x_coord, float y_coord);
         ~Enemy();
 
@@ -32,10 +34,11 @@ class Enemy{
 
         bool IsAlive() const;
         
+        
     private:
         float speed;
         Vector2 position;
-        Texture2D image;
+        static Texture2D image;
 
         //collision detection variables
         Vector2 center;
