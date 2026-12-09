@@ -53,3 +53,7 @@ void CombatEffects::Draw() const{
         }
     }
 }
+
+void CombatEffects::Clear(){
+    particles.clear();
+}

@@ -92,6 +92,8 @@ int main(){
 
             if (_g.GetEnemyLen() == 0 && _g.GetRound() > 0 && _g.GetRound() % 5 == 0 && lastShopRound != _g.GetRound()) {
                 lastShopRound = _g.GetRound();
+                bullets.clear();
+                effects.Clear();
                 state = SHOP;
             }
         }
