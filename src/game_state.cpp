@@ -24,7 +24,7 @@ Vector2 GetOffscreenPosition(int margin)
 Game::Game(Player &player) :p(player)
 {
     round = 0;
-    max_round = 10;
+    max_round = 6;
     EasyEnemy::LoadAssets();
     MediumEnemy::LoadAssets();
     HardEnemy::LoadAssets();

@@ -111,6 +111,13 @@ int main(){
         }
         if (state == PLAYING && _g.GetRound() == _g.GetMaxRound() + 1)
             state = WON;
+            if(IsKeyPressed(KEY_M))
+            {
+                state = START;
+                player.Reset();
+                _g.Reset();
+                lastShopRound = 0;
+            }
 
         BeginDrawing();
         background.Draw(GetTime());
@@ -126,7 +133,10 @@ int main(){
             for (const Bullet& b : bullets) b.Draw();
             effects.Draw();
             if (state == WON)
+            {
                 DrawText("YOU WIN!", 475, 300, 70, GOLD);
+                DrawText("PRESS M TO GO BACK TO START", 460, 380, 20, RAYWHITE);
+            }
                 
         _g.HandleCoundown(state == SHOP || state == PAUSE);
 
