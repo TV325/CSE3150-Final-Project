@@ -95,3 +95,63 @@ void EasyEnemy::UnloadAssets()
     UnloadTexture(image);
 }
 
+MediumEnemy::MediumEnemy(Player &p, float x_coord, float y_coord) : Enemy(p, x_coord, y_coord)
+{
+    Reset();
+    speed = 155.0f;
+    size = 50.0f;
+    damage = 2;
+    hp = 5;
+    position.x = x_coord;
+    position.y = y_coord;
+    const Texture2D &img = GetImage();
+    center.x = position.x + image.width / 2.0f;
+    center.y = position.y + image.height / 2.0f;
+}
+
+Texture2D MediumEnemy::image{};
+
+const Texture2D &MediumEnemy::GetImage() const
+{
+    return image;
+}
+
+void MediumEnemy::LoadAssets()
+{
+    image = LoadTexture("graphics/enemy_medium.png");
+}
+void MediumEnemy::UnloadAssets()
+{
+    UnloadTexture(image);
+}
+
+
+HardEnemy::HardEnemy(Player &p, float x_coord, float y_coord) : Enemy(p, x_coord, y_coord)
+{
+    Reset();
+    speed = 175.0f;
+    size = 50.0f;
+    damage = 3;
+    hp = 7;
+    position.x = x_coord;
+    position.y = y_coord;
+    const Texture2D &img = GetImage();
+    center.x = position.x + image.width / 2.0f;
+    center.y = position.y + image.height / 2.0f;
+}
+
+Texture2D HardEnemy::image{};
+
+const Texture2D &HardEnemy::GetImage() const
+{
+    return image;
+}
+
+void HardEnemy::LoadAssets()
+{
+    image = LoadTexture("graphics/enemy_hard.png");
+}
+void HardEnemy::UnloadAssets()
+{
+    UnloadTexture(image);
+}

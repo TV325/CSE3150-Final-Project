@@ -62,25 +62,30 @@ class EasyEnemy: public Enemy{
 };
 
 
-// class MediumEnemy: public Enemy{
-//     public:
+class MediumEnemy: public Enemy{
+    public:
+        static void LoadAssets();
+        static void UnloadAssets();
+        MediumEnemy(Player &p, float x_coord, float y_coord);
+
+    protected:
+        virtual const Texture2D& GetImage() const override;
 
 
+    private:
+        static Texture2D image;
+};
+
+class HardEnemy: public Enemy{
+    public:
+        static void LoadAssets();
+        static void UnloadAssets();
+        HardEnemy(Player &p, float x_coord, float y_coord);
+
+    protected:
+        virtual const Texture2D& GetImage() const override;
 
 
-
-
-//     private:
-// };
-
-
-// class HardEnemy: public Enemy{
-//     public:
-
-
-
-
-
-
-//     private:
-// };
+    private:
+        static Texture2D image;
+};
