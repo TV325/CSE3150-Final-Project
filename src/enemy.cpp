@@ -1,19 +1,19 @@
 #include "enemy.h"
 #include "raymath.h"
 
-Enemy::Enemy(Player &p) : target(&p){
-    //placeholder image, this will change when we add more enemies
+Texture2D Enemy::image{};
+
+void Enemy::LoadAssets()
+{
     image = LoadTexture("graphics/enemy_easy.png");
-    Reset();
-    speed = 125.0f;
-    size = 50.0f;
-    center.x = position.x + image.width / 2.0f;
-    center.y = position.y + image.height / 2.0f;
 }
 
+void Enemy::UnloadAssets()
+{
+    UnloadTexture(image);
+}
 Enemy::Enemy(Player &p, float x_coord, float y_coord) : target(&p){
     //placeholder image, this will change when we add more enemies
-    image = LoadTexture("graphics/enemy_easy.png");
     Reset();
     speed = 125.0f;
     size = 50.0f;
@@ -25,8 +25,7 @@ Enemy::Enemy(Player &p, float x_coord, float y_coord) : target(&p){
 }
 
 Enemy::~Enemy(){
-    UnloadTexture(image);
-}
+    }
 
 void Enemy::Update() {
     float dt = GetFrameTime();

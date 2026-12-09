@@ -1,14 +1,13 @@
 #include "raylib.h"
-#include "player.h"
-#include "enemy.h"
 #include <algorithm>
+#include "game_state.h"
 #include <cmath>
 #include <vector>
 
 using namespace std;
 
 enum GameState{ 
-    PLAYING, GAME_OVER 
+    PLAYING, GAME_OVER, PAUSE, WON, START 
 };
 
 int main(){
@@ -16,18 +15,15 @@ int main(){
     int window_l = 1280;
     int window_w = 720;
 
-    InitWindow(window_l, window_w, "aura game");
+    InitWindow(window_l, window_w, "Geometry Bash");
     SetTargetFPS(60);
-
     Player player(float(window_l/2), float(window_w/2));
+    Game _g(player);
     //temporary
-    vector<Enemy> enemies;
-    Enemy _e(player);
-    enemies.push_back(_e);
+    
     vector<Bullet> bullets;
     
     //amount of frames passed since hit(gives the user iframes)
-    int frame_count = 0; 
     while(!WindowShouldClose()){
         if (state == PLAYING){
             Vector2 mouse = GetMousePosition();
@@ -35,22 +31,21 @@ int main(){
             player.Update(mouse, bullets);
             for (Bullet& b : bullets) 
                 b.Update();
-            for (Enemy& e: enemies)
-                e.Update();
+            _g.Update();
                 
             //player enemy collision
-            for (Enemy& e : enemies){
-                if (CheckCollisionCircles(player.GetCenter(), player.GetSize(), e.GetCenter(), e.GetSize()) && player.GetFrameCount() >= 100){
-                    player.SetHP(e.GetDamage());
+            for (auto& e : _g.GetEnemies()){
+                if (CheckCollisionCircles(player.GetCenter(), player.GetSize(), e->GetCenter(), e->GetSize()) && player.GetFrameCount() >= 100){
+                    player.SetHP(e->GetDamage());
                     player.SetFrameCount(0);
                 }
             }
 
             //bullet enemy collision
             for (Bullet& b : bullets) {
-                for (Enemy& e : enemies) {
-                    if (CheckCollisionCircles(b.GetPos(), b.GetSize(), e.GetCenter(), e.GetSize())){
-                        e.SetHP(b.GetDamage());
+                for (auto& e : _g.GetEnemies()) {
+                    if (CheckCollisionCircles(b.GetPos(), b.GetSize(), e->GetCenter(), e->GetSize())){
+                        e->SetHP(b.GetDamage());
                         b.SetLife(0);
                         break;
                     }
@@ -58,7 +53,6 @@ int main(){
             }
 
             bullets.erase(remove_if(bullets.begin(), bullets.end(), [](const Bullet& b) { return !b.IsAlive(); }), bullets.end());
-            enemies.erase(remove_if(enemies.begin(), enemies.end(),[](const Enemy& e) { return !e.IsAlive(); }), enemies.end());
             
             if(player.GetHP() <= 0)
             {
@@ -66,21 +60,26 @@ int main(){
             }
             player.SetFrameCount(player.GetFrameCount() + 1);
         }
+
+            if(_g.GetRound() == _g.GetMaxRound())
+            {
+                state = WON;
+            }
+
+
         else if (state == GAME_OVER){
             DrawText("GAME OVER", 430, 50, 70, BLACK);
             if (IsKeyPressed(KEY_R)){
                 // reset the game
                 player.Reset();
-                for (Enemy& e : enemies)
-                    e.Reset();
-                frame_count = 0;
+                _g.Reset();
                 state = PLAYING;
             }
         }
         BeginDrawing();
         ClearBackground(RAYWHITE);       
         player.Draw();
-        for (const Enemy& e : enemies) e.Draw();
+        _g.Draw();
         for (const Bullet& b : bullets) b.Draw();       
         EndDrawing();
     }

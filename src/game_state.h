@@ -2,6 +2,7 @@
 #include "player.h"
 #include "enemy.h"
 #include <vector>
+#include <memory>
 
 using namespace std;
 class Game{
@@ -10,16 +11,20 @@ public:
     ~Game();
     void SetRound(int new_round);
     int GetRound() const;
-    vector<Enemy*> GetEnemies() const;
-    void SetEnemies(Enemy *enemyType);
+    int GetMaxRound() const;
+    vector<unique_ptr<Enemy>>& GetEnemies();
+    void SetEnemies(unique_ptr<Enemy> enemyType); 
     void ClearEnemies();
-    void Draw_Enemies();
+    void Draw();
     int GetEnemyLen() const;
+    void Update();
+    void Reset();
 
 private:
     Player &p;
-    vector<Enemy*> enemies;
+    vector<unique_ptr<Enemy>> enemies;
     int round;
+    int max_round;
 
 
 };
