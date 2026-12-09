@@ -61,7 +61,7 @@ int main(){
             player.SetFrameCount(player.GetFrameCount() + 1);
         }
 
-            if(_g.GetRound() == _g.GetMaxRound())
+            if(_g.GetRound() == _g.GetMaxRound()+1)
             {
                 state = WON;
             }
@@ -80,7 +80,11 @@ int main(){
         ClearBackground(RAYWHITE);   
         _g.Draw();    
         player.Draw();
-        DrawText(TextFormat("Round: %i", _g.GetRound()), 15, 65, 30, BLACK);
+        if(_g.GetRound() <= _g.GetMaxRound()) //put outside of class to fix layering issue with other drawings
+        {
+            DrawText(TextFormat("Round: %i", _g.GetRound()), 15, 65, 30, BLACK);
+        }
+        
         for (const Bullet& b : bullets) b.Draw();
         _g.HandleCoundown(); 
         EndDrawing();

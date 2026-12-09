@@ -114,17 +114,16 @@ void Game::DecrementCountdown()
 
 void Game::HandleCoundown()
 {
-    if(GetEnemyLen() == 0 && round >= 1 && countdown == 0)
+    if(GetEnemyLen() == 0 && round >= 1 && countdown == 0 && round < max_round)
     {
-        countdown = 360;
+        countdown = 360; //countdown is 360 since the application is in 60 frames per second
         
-    }else if(countdown > 0)
+    }else if(countdown > 0 && round < max_round)
         {
             DrawText(TextFormat("Next Round In: %i", GetCountdown()/60), 500, 70, 30, BLACK);
             DecrementCountdown();
         }
 }
-
 
 void Game::Reset()
 {
