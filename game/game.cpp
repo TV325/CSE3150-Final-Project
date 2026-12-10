@@ -118,8 +118,16 @@ int main(){
                 state = START;
                 player.Reset();
                 _g.Reset();
+                bullets.clear();
+                effects.Clear();
                 lastShopRound = 0;
             }
+
+        if (state == WON || state == GAME_OVER) {
+            _g.ClearEnemies();
+            bullets.clear();
+            effects.Clear();
+        }
 
         BeginDrawing();
         background.Draw(GetTime());
@@ -140,7 +148,7 @@ int main(){
                 DrawText("PRESS M TO GO BACK TO START", 460, 380, 20, RAYWHITE);
             }
                 
-        _g.HandleCoundown(state == SHOP || state == PAUSE);
+        _g.HandleCoundown(state == SHOP || state == PAUSE || state == GAME_OVER);
 
         if (state == PAUSE) {
             DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Color{3, 8, 20, 165});
